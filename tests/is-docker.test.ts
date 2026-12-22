@@ -12,7 +12,7 @@ await describe("isDocker", () => {
     mock.module("node:fs", {
       namedExports: {
         existsSync: (path: string) => path === "/.dockerenv",
-        readFileSync: () => {
+        readFileSync() {
           throw new Error("ENOENT");
         },
       },
@@ -26,7 +26,7 @@ await describe("isDocker", () => {
     mock.module("node:fs", {
       namedExports: {
         existsSync: () => false,
-        readFileSync: (path: string) => {
+        readFileSync(path: string) {
           if (path === "/proc/self/cgroup") {
             return "xxx docker yyyy";
           }
@@ -43,7 +43,7 @@ await describe("isDocker", () => {
     mock.module("node:fs", {
       namedExports: {
         existsSync: () => false,
-        readFileSync: (path: string) => {
+        readFileSync(path: string) {
           if (path === "/proc/self/mountinfo") {
             return "1234 24 0:6 /docker/containers/abc123/hostname /etc/hostname rw,nosuid";
           }
@@ -63,7 +63,7 @@ await describe("isDocker", () => {
     mock.module("node:fs", {
       namedExports: {
         existsSync: () => false,
-        readFileSync: () => {
+        readFileSync() {
           throw new Error("ENOENT");
         },
       },
@@ -79,11 +79,11 @@ await describe("isDocker", () => {
 
     mock.module("node:fs", {
       namedExports: {
-        existsSync: () => {
+        existsSync() {
           existsSyncCallCount++;
           return false;
         },
-        readFileSync: (path: string) => {
+        readFileSync(path: string) {
           readFileSyncCallCount++;
           if (path === "/proc/self/cgroup") {
             return "xxx docker yyyy";
